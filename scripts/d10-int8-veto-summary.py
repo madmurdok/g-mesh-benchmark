@@ -31,7 +31,7 @@ for row in rows:
                         try: body = json.loads(txt[txt.index('{'):])
                         except Exception: body = {}
                         res = body.get('results') or []
-                        scores.append((pend[c['id']], res[0].get('score') if res else None))
+                        scores.append((pend[c['tool_use_id']], res[0].get('score') if res else None))
         runs.append(dict(arm=row['arm'], round=int(row['round']), task=r['taskId'], status=r['status'],
                          ok=bool(r.get('oraclePassed')), tokens=r['inputTokens'] + r['outputTokens'] + r['cacheReadTokens'] + r['cacheCreationTokens'],
                          turns=r['numTurns'], cost=r.get('costUsd', 0) + (r.get('judgeCostUsd') or 0), sc=len(sc_q), scores=scores,
