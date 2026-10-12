@@ -1,0 +1,13 @@
+diff --git a/src/mcp/tools/plans.ts b/src/mcp/tools/plans.ts
+index 23f276a..da8e75f 100644
+--- a/src/mcp/tools/plans.ts
++++ b/src/mcp/tools/plans.ts
+@@ -69,7 +69,7 @@ export function registerPlanTools(server: McpServer, db: DatabaseInstance): void
+     },
+     async ({ project_id, release_id, steps, rationale, verbose }) => {
+       const plan = upsertPlan(db, project_id, release_id, { steps, rationale });
+-      if (verbose) return jsonResult(plan);
++      return jsonResult(plan);
+       const project = requireProject(db, project_id);
+       return jsonResult(compactPlan(db, project.code_prefix, plan));
+     },

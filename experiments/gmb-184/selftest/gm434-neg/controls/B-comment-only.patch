@@ -1,0 +1,13 @@
+diff --git a/core/src/mcp/search_code.rs b/core/src/mcp/search_code.rs
+index d4e965d..6dc608c 100644
+--- a/core/src/mcp/search_code.rs
++++ b/core/src/mcp/search_code.rs
+@@ -89,7 +89,7 @@ struct SearchPage {
+     results: Vec<SearchResult>,
+     has_more: bool,
+     next_cursor: Option<String>,
+-    /// The verdict [`super::similarity::verdict`] reached about this page, and
++    /// The  verdict [`super::similarity::verdict`] reached about this page, and
+     /// the only shape this tool has ever had that means *no* - see that
+     /// module's doc comment. Absent on a page that matched, and absent on a
+     /// continuation page, where the scores this verdict is computed from are

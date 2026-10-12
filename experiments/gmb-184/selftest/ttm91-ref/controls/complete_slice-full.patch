@@ -1,0 +1,13 @@
+diff --git a/src/mcp/tools/slices.ts b/src/mcp/tools/slices.ts
+index 41594ce..f395fbc 100644
+--- a/src/mcp/tools/slices.ts
++++ b/src/mcp/tools/slices.ts
+@@ -123,7 +123,7 @@ export function registerSliceTools(server: McpServer, db: DatabaseInstance): voi
+     },
+     async ({ slice_id, status, result, artifacts, metrics, verbose }) => {
+       const slice = completeSlice(db, slice_id, { status, result, artifacts, metrics });
+-      return jsonResult(verbose ? slice : compactAck(slice));
++      return jsonResult(slice);
+     },
+   );
+ }

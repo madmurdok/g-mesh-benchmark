@@ -1,0 +1,13 @@
+diff --git a/core/src/mcp/search_code.rs b/core/src/mcp/search_code.rs
+index d4e965d..ccffb61 100644
+--- a/core/src/mcp/search_code.rs
++++ b/core/src/mcp/search_code.rs
+@@ -316,7 +316,7 @@ pub(super) fn handle(
+     };
+     let low_similarity = match coverage {
+         None => similarity::low_similarity(&params.query, cursor, &page.results),
+-        Some(_) => None,
++        Some(_) => similarity::low_similarity(&params.query, cursor, &page.results),
+     };
+     let next_cursor = match coverage {
+         None => page.next_cursor,
